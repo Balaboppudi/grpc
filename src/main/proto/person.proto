@@ -1,0 +1,21 @@
+syntax ="proto3";
+option java_package="com.demo.grps";
+option java_multiple_files = true;
+message Address{
+ string city=1;
+ string state=2;
+}
+message Names{
+ string name=1;
+}
+message Food{
+ string name=1;
+}
+message Person{
+ string name=1;
+
+ int32 age=2; 
+ Address address=3;
+ repeated Names names=4;
+ map<int32, Food> foodByDay=5;
+}
