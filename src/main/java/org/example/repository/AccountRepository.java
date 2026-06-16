@@ -1,0 +1,19 @@
+package org.example.repository;
+
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+public class AccountRepository {
+  static   Map<Integer, Integer> ACCOUNTS_MAP = IntStream.range(1,10).boxed()
+            .collect(Collectors.toMap(Function.identity(), v->100));
+
+    public static Integer getBalance(Integer accNo){
+       return ACCOUNTS_MAP.get(accNo);
+    }
+
+    public static Map<Integer, Integer> getAllAccounts(){
+        return ACCOUNTS_MAP;
+    }
+}

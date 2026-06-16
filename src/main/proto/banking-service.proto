@@ -1,4 +1,5 @@
 syntax ="proto3";
+import "google/protobuf/empty.proto";
 option java_package="com.demo.banking";
 option java_multiple_files = true;
 
@@ -12,6 +13,12 @@ message BankResponse{
   int32 account_balance=2;
 }
 
+message AllAccounts{
+  repeated BankResponse bankResponses=1;
+}
+
 service BankingService{
   rpc getBalance(BankRequest) returns(BankResponse);
+  rpc getAllAccounts(google.protobuf.Empty) returns(AllAccounts);
 }
+
