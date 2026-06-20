@@ -16,4 +16,9 @@ public class AccountRepository {
     public static Map<Integer, Integer> getAllAccounts(){
         return ACCOUNTS_MAP;
     }
+    public static void withDrawAmount(int accountNumber, int amount){
+        ACCOUNTS_MAP.computeIfPresent(accountNumber,(k,v)->v-amount);
+
+    }
+
 }
