@@ -25,9 +25,18 @@ message Money{
   int32 balance=2;
 }
 
+message DepositRequest{
+  oneof request {
+      int32 account_no=1;
+    Money money=2;
+  }
+}
+
 service BankingService{
   rpc getBalance(BankRequest) returns(BankResponse);
   rpc getAllAccounts(google.protobuf.Empty) returns(AllAccounts);
   rpc withDrawMoney(WithDrawRequest) returns(stream Money);
+  rpc depositAmount(stream DepositRequest) returns(BankResponse);
+
 }
 
