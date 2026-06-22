@@ -32,11 +32,30 @@ message DepositRequest{
   }
 }
 
+message TransferRequest{
+  int32 to_account=1;
+  int32 from_account=2;
+  int32 amount=3;
+}
+
+enum TransferStatus{
+  COMPLETED=0;
+  REJECTED=1;
+}
+message TransferResponse{
+
+  BankResponse from_account=1;
+  BankResponse to_account=2;
+  TransferStatus status=3;
+}
+
 service BankingService{
   rpc getBalance(BankRequest) returns(BankResponse);
   rpc getAllAccounts(google.protobuf.Empty) returns(AllAccounts);
   rpc withDrawMoney(WithDrawRequest) returns(stream Money);
   rpc depositAmount(stream DepositRequest) returns(BankResponse);
+}
+service TransferService{
+  rpc transfer(stream TransferRequest) returns(stream TransferResponse);
 
 }
-
