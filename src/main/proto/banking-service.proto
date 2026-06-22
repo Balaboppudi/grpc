@@ -27,7 +27,7 @@ message Money{
 
 message DepositRequest{
   oneof request {
-      int32 account_no=1;
+    int32 account_no=1;
     Money money=2;
   }
 }

@@ -13,6 +13,10 @@ public class AccountRepository {
        return ACCOUNTS_MAP.get(accNo);
     }
 
+    public static void deposit(Integer accNo, Integer balance){
+        ACCOUNTS_MAP.computeIfPresent(accNo, (k,v)->v+balance);
+    }
+
     public static Map<Integer, Integer> getAllAccounts(){
         return ACCOUNTS_MAP;
     }

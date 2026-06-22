@@ -49,4 +49,9 @@ public class BankServiceImpl extends BankingServiceGrpc.BankingServiceImplBase {
 
 
     }
+
+    @Override
+    public StreamObserver<DepositRequest> depositAmount(StreamObserver<BankResponse> responseObserver) {
+        return new DepositRequestStreamObserver(responseObserver);
+    }
 }
